@@ -1,0 +1,20 @@
+-- dim_customer_snapshot.sql
+-- Intended to live under snapshots/ in a real dbt project (dbt snapshot
+-- syntax shown here for reference). Tracks changes to `tier` and `city`
+-- so historical orders keep attributing to the customer's state at the
+-- time of purchase (SCD Type 2).
+--
+-- {% snapshot dim_customer_snapshot %}
+--
+-- {{
+--     config(
+--       target_schema='gold',
+--       unique_key='customer_id',
+--       strategy='check',
+--       check_cols=['tier', 'city', 'state'],
+--     )
+-- }}
+--
+select * from {{ ref('stg_customers') }}
+--
+-- {% endsnapshot %}

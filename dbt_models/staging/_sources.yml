@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: silver
+    description: "Cleaned/validated tables written by the Spark batch and streaming jobs"
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: clickstream_events
+
+models:
+  - name: stg_orders
+    description: "One row per order, cleaned/typed from Silver"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+
+  - name: stg_order_items
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+
+  - name: stg_products
+    columns:
+      - name: sku
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
